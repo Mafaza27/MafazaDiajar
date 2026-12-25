@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #060b18;
+  --color-surface: #0b1222;
+  --color-surface-elevated: #0f182c;
+  --color-surface-input: #070d1b;
+  --color-line: #1d2a44;
+  --color-line-strong: #2c3e61;
+  --color-ink: #f8fafc;
+  --color-ink-secondary: #a2b0c9;
+  --color-ink-muted: #7283a2;
+  --color-gold: #f6c84d;
+  --color-gold-light: #ffe285;
+  --color-gold-deep: #d99b1c;
+  --color-gold-ink: #141108;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #060b18;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -5%, rgba(246, 200, 77, 0.055), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 0%, rgba(56, 102, 184, 0.09), transparent 58%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a {
+    outline-color: var(--color-gold);
+  }
+
+  select,
+  input,
+  textarea {
+    outline: none;
+  }
+
+  select option {
+    background-color: #0b1222;
+    color: #f8fafc;
+  }
+
+  textarea,
+  .dark-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #263553 #070d1b;
+  }
+
+  textarea::-webkit-scrollbar,
+  .dark-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  textarea::-webkit-scrollbar-track,
+  .dark-scroll::-webkit-scrollbar-track {
+    background: #070d1b;
+    border-radius: 9999px;
+  }
+
+  textarea::-webkit-scrollbar-thumb,
+  .dark-scroll::-webkit-scrollbar-thumb {
+    background-color: #243350;
+    border-radius: 9999px;
+    border: 2px solid #070d1b;
+  }
+
+  textarea::-webkit-scrollbar-thumb:hover,
+  .dark-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #364b73;
+  }
+}
+
+/* Sculpted 3D Golden Yellow wordmark accent for "Diajar" */
+.wordmark-gold-3d {
+  display: inline-block;
+  color: #f8c83c;
+  text-shadow:
+    0 1px 0 #d89b14,
+    0 2px 0 #b07608,
+    0 3px 0 #7f5203,
+    0 4px 5px rgba(0, 0, 0, 0.72);
+}
+
+@supports (-webkit-background-clip: text) {
+  .wordmark-gold-3d-face {
+    background: linear-gradient(180deg, #fff5b8 0%, #ffd854 38%, #f0b020 74%, #ffd04a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #ffe285 0%, #f5c342 58%, #e2a620 100%);
+  color: #141108;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 232, 0.6),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 6px 18px rgba(246, 200, 77, 0.2);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(180deg, #ffea9f 0%, #f9cc54 58%, #eab22c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 232, 0.7),
+    0 2px 4px rgba(0, 0, 0, 0.42),
+    0 8px 22px rgba(246, 200, 77, 0.26);
+}
+
+/* Disciplined executive active state for segmented controls & tabs */
+.seg-active {
+  background: rgba(246, 200, 77, 0.14);
+  border-color: rgba(246, 200, 77, 0.58);
+  color: #fde085;
+  box-shadow: inset 0 1px 0 rgba(255, 235, 160, 0.12);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

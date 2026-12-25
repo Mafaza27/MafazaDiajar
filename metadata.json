@@ -1,0 +1,6 @@
+{
+  "name": "AjarPrompt",
+  "description": "Generator prompt media belajar lokal dari dokumen (.pdf, .doc, .docx, .ppt, .pptx) dan gambar langsung di browser tanpa API key.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
